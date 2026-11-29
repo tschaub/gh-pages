@@ -68,7 +68,17 @@ async function main(args) {
   const options = program.opts();
   let user;
   if (options.user) {
-    const parts = addr.parseOneAddress(options.user);
+    let parts = addr.parseOneAddress(options.user);
+    if (!parts && options.user.includes('[bot]')) {
+      // GitHub writes bot identities without the quotes required by RFC 5322.
+      const quoted = options.user
+        .replace(/^([\w-]+\[bot\])(?=\s*<)/, '"$1"')
+        .replace(
+          /(^|<)(\d+\+[\w-]+\[bot\])(?=@users\.noreply\.github\.com(?:>|$))/,
+          '$1"$2"',
+        );
+      parts = addr.parseOneAddress(quoted);
+    }
     if (!parts) {
       throw new Error(
         `Could not parse name and email from user option "${options.user}" ` +

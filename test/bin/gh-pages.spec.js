@@ -74,6 +74,36 @@ describe('gh-pages', () => {
         config: {user: {name: 'Full Name', email: 'email@example.com'}},
       },
       {
+        args: [
+          '--dist',
+          'lib',
+          '--user',
+          'renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>',
+        ],
+        dist: 'lib',
+        config: {
+          user: {
+            name: 'renovate[bot]',
+            email: '29139614+renovate[bot]@users.noreply.github.com',
+          },
+        },
+      },
+      {
+        args: [
+          '--dist',
+          'lib',
+          '--user',
+          '29139614+renovate[bot]@users.noreply.github.com',
+        ],
+        dist: 'lib',
+        config: {
+          user: {
+            name: null,
+            email: '29139614+renovate[bot]@users.noreply.github.com',
+          },
+        },
+      },
+      {
         args: ['--dist', 'lib', '--user', 'email@example.com'],
         dist: 'lib',
         config: {user: {name: null, email: 'email@example.com'}},
